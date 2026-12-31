@@ -1,0 +1,31 @@
+---
+layout: default
+---
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">{{ site.tagline }}</p>
+      <h1>{{ site.title }}</h1>
+      <p class="lead">Mechanical engineering junior at Virginia Tech with a minor in finance. I design in CAD, machine and fabricate parts, and like bringing broken hardware back to life.</p>
+      {% include contact-links.html %}
+    </div>
+    <img class="portrait" src="{{ site.photo | relative_url }}" alt="Photo of {{ site.title }}">
+  </div>
+</section>
+
+<section class="wrap" id="projects">
+  <h2 class="section-title">Projects</h2>
+  <div class="cards">
+    {% assign ordered = site.projects | sort: "order" %}
+    {% for p in ordered %}
+    <a class="card" href="{{ p.url | relative_url }}">
+      <img src="{{ p.cover | relative_url }}" alt="" loading="lazy">
+      <div class="card-body">
+        <p class="card-kind">{{ p.category }}</p>
+        <h3>{{ p.title }}</h3>
+        <p>{{ p.summary }}</p>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</section>

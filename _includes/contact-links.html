@@ -1,0 +1,7 @@
+<div class="buttons">
+  <a class="button primary" href="mailto:{{ site.email }}">Email me</a>
+  <a class="button" href="{{ site.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>
+  {% if site.resume_file and site.resume_file != "" %}
+  <a class="button" href="{{ site.resume_file | relative_url }}" target="_blank" rel="noopener">Resume</a>
+  {% endif %}
+</div>

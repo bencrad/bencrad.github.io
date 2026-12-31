@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <rect width="1200" height="900" fill="#e9ebee"/>
+  <rect x="24" y="24" width="1152" height="852" fill="none" stroke="#b9bec5" stroke-width="3" stroke-dasharray="14 10"/>
+  <g font-family="Arial, sans-serif" text-anchor="middle">
+    <text x="600" y="450" font-size="59" font-weight="bold" fill="#7a1f3d">solarbench: photo 4</text>
+    <text x="600" y="520" font-size="35" fill="#5c636b">Placeholder image</text>
+  </g>
+</svg>

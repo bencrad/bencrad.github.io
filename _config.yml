@@ -1,0 +1,24 @@
+# ---- Your details: edit these ----
+title: "Ben Rad"
+tagline: "Mechanical Engineering Portfolio"
+description: "Projects and experience of Ben Rad, mechanical engineering student at Virginia Tech."
+email: "benrad1@vt.edu"
+linkedin: "https://www.linkedin.com/in/ben-rad"
+location: "Blacksburg, VA"
+photo: "/assets/images/profile.svg"
+
+# To show a Resume button: upload your PDF to assets/ and put its path here,
+# for example "/assets/Ben_Rad_Resume.pdf". Leave empty to hide the button.
+resume_file: ""
+
+# ---- Site settings: no need to change ----
+markdown: kramdown
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+defaults:
+  - scope: { path: "", type: "projects" }
+    values: { layout: "project" }
+exclude:
+  - README.md

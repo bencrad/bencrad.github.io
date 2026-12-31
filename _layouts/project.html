@@ -1,0 +1,49 @@
+---
+layout: default
+---
+<article class="page">
+  <div class="wrap narrow">
+    <p class="crumb"><a href="{{ '/' | relative_url }}#projects">&larr; All projects</a></p>
+    <h1>{{ page.title }}</h1>
+    <p class="lead">{{ page.summary }}</p>
+  </div>
+
+  <div class="wrap">
+    <img class="cover" src="{{ page.cover | relative_url }}" alt="{{ page.title }}">
+  </div>
+
+  <div class="wrap narrow">
+    <dl class="facts">
+      <div><dt>Type</dt><dd>{{ page.category }}</dd></div>
+      <div><dt>Timeline</dt><dd>{{ page.timeline }}</dd></div>
+      <div><dt>Tools &amp; skills</dt><dd>{{ page.tools | join: ", " }}</dd></div>
+    </dl>
+    {{ content }}
+  </div>
+
+  {% if page.gallery %}
+  <div class="wrap">
+    <h2 class="section-title">Gallery</h2>
+    <div class="gallery">
+      {% for item in page.gallery %}
+      <figure>
+        <a href="{{ item.image | relative_url }}" data-lightbox>
+          <img src="{{ item.image | relative_url }}" alt="{{ item.caption | escape }}" loading="lazy">
+        </a>
+        <figcaption>{{ item.caption }}</figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  {% assign ordered = site.projects | sort: "order" %}
+  {% for p in ordered %}
+    {% if p.url == page.url %}{% assign here = forloop.index0 %}{% endif %}
+  {% endfor %}
+  {% assign next_index = here | plus: 1 | modulo: ordered.size %}
+  {% assign next = ordered[next_index] %}
+  <div class="wrap narrow next">
+    <a href="{{ next.url | relative_url }}">Next project: {{ next.title }} &rarr;</a>
+  </div>
+</article>
